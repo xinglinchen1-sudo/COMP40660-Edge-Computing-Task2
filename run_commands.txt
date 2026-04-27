@@ -1,0 +1,11 @@
+docker build -t my_ipc_server ./server
+docker build -t my_ipc_client ./client
+docker network create my_socket_ipc_network
+
+# statistical scenario
+docker run --rm -e PYTHONUNBUFFERED=1 --network my_socket_ipc_network --name ipc_server_dns_name my_ipc_server
+docker run --rm --network my_socket_ipc_network my_ipc_client
+
+# anomaly scenario
+docker run --rm -e PYTHONUNBUFFERED=1 --network my_socket_ipc_network --name ipc_server_dns_name my_ipc_server
+docker run --rm --network my_socket_ipc_network my_ipc_client python3 ipc_client_anomaly.py
